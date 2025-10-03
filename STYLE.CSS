@@ -1,0 +1,137 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+/* Portada */
+.home {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cross {
+  font-size: 8rem;
+  color: #ff4c4c;
+  font-weight: bold;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+/* Botones */
+.sos-btn, .back-btn, .accident-item button, .contact-buttons button, .contact-buttons a {
+  background-color: #ff4c4c;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sos-btn:hover, .back-btn:hover, .accident-item button:hover, .contact-buttons button:hover, .contact-buttons a:hover {
+  background-color: #ff1f1f;
+}
+
+/* Secciones ocultas */
+.accidents, .concept {
+  display: none;
+  padding: 30px;
+  max-width: 900px;
+  margin: 50px auto;
+  background-color: #1f1f1f;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  color: #ff4c4c;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.intro {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #ccc;
+}
+
+.accident-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Contacto */
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.contact-buttons a, .contact-buttons button {
+  margin: 10px 15px;
+}
+
+#whatsapp-number {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+  width: 220px;
+  background-color: #2a2a2a;
+  color: #f1f1f1;
+}
+
+#whatsapp-number::placeholder {
+  color: #aaa;
+}
+
+.sms-message {
+  text-align: center;
+  margin-top: 10px;
+  color: #00ff00;
+  font-weight: bold;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #1a1a1a;
+  color: #888;
+  font-size: 0.9rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}

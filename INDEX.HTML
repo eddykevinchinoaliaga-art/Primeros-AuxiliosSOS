@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Primeros Auxilios SOS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Portada -->
+<div class="home" id="home">
+  <div class="cross">+</div>
+  <h1>Primeros Auxilios SOS</h1>
+  <button class="sos-btn" onclick="showAccidents()">SOS</button>
+</div>
+
+<!-- Lista de accidentes -->
+<div class="accidents" id="accidents" role="region" aria-labelledby="accident-title">
+  <h2 id="accident-title">🆘 Accidentes Escolares Comunes</h2>
+  <p class="intro">Selecciona un accidente para ver qué hacer en caso de emergencia:</p>
+
+  <div class="accident-item"><span> Caídas</span><button onclick="showConcept('caidas')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Cortes y heridas</span><button onclick="showConcept('cortes')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Quemaduras</span><button onclick="showConcept('quemaduras')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Fracturas</span><button onclick="showConcept('fracturas')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Intoxicaciones</span><button onclick="showConcept('intoxicaciones')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Asfixia</span><button onclick="showConcept('asfixia')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Golpes en la cabeza</span><button onclick="showConcept('golpes')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Picaduras</span><button onclick="showConcept('picaduras')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Electrocución</span><button onclick="showConcept('electro')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Paro cardíaco</span><button onclick="showConcept('paro')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Contacto con químicos</span><button onclick="showConcept('quimicos')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Golpe de calor</span><button onclick="showConcept('calor')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Hipotermia</span><button onclick="showConcept('frio')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Convulsiones</span><button onclick="showConcept('convulsion')">Ver Concepto</button></div>
+  <div class="accident-item"><span> Crisis asmática</span><button onclick="showConcept('asma')">Ver Concepto</button></div>
+
+  <button class="back-btn" onclick="backToHome()">Volver</button>
+</div>
+
+<!-- Concepto detallado -->
+<div class="concept" id="concept">
+  <h2 id="concept-title">Primeros Auxilios</h2>
+  <p id="concept-text">Descripción amplia del accidente y cómo actuar.</p>
+  <div class="contact-buttons">
+    <input type="text" id="whatsapp-number" placeholder="Número de teléfono" />
+    <button id="sms-btn" onclick="sendWhatsApp()">Enviar WhatsApp</button>
+  </div>
+  <p id="sms-message" class="sms-message"></p>
+  <button class="back-btn" onclick="backToAccidents()">Volver a accidentes</button>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 Primeros Auxilios SOS. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  const concepts = {
+  caidas: {
+    title: "Caídas",
+    text: "Las caídas son muy comunes. Evalúa si hay heridas, fracturas o golpes en la cabeza. Mantén a la persona inmóvil si sospechas fractura y aplica hielo en golpes menores.",
+    phone: "911"
+  },
+  cortes: {
+    title: "Cortes y heridas",
+    text: "Lava la herida con agua y jabón, desinfecta y cubre con vendaje estéril. Aplica presión si hay sangrado fuerte y busca atención médica si es profundo.",
+    phone: "911"
+  },
+  quemaduras: {
+    title: "Quemaduras",
+    text: "Enfría la zona con agua fría durante 10-15 minutos. No uses hielo directamente. Cubre con gasa limpia y acude a un médico si es grave.",
+    phone: "911"
+  },
+  fracturas: {
+    title: "Fracturas",
+    text: "Inmoviliza la zona afectada sin intentar enderezarla. Aplica hielo para reducir inflamación y acude a un centro médico inmediatamente.",
+    phone: "911"
+  },
+  intoxicaciones: {
+    title: "Intoxicaciones",
+    text: "Identifica la sustancia ingerida o inhalada. No provoques vómito salvo indicación médica. Llama a emergencias inmediatamente.",
+    phone: "911"
+  },
+  asfixia: {
+    title: "Asfixia",
+    text: "Si la persona no puede respirar, realiza la maniobra de Heimlich. Llama a emergencias si no mejora inmediatamente.",
+    phone: "911"
+  },
+  golpes: {
+    title: "Golpes en la cabeza",
+    text: "Aplica hielo en la zona afectada. Observa signos de pérdida de conciencia, vómito o confusión. Acude al médico si hay síntomas graves.",
+    phone: "911"
+  },
+  picaduras: {
+    title: "Picaduras de insectos o animales",
+    text: "Lava con agua y jabón, aplica hielo para reducir hinchazón. Observa signos de reacción alérgica y llama a emergencias si aparecen.",
+    phone: "911"
+  },
+  electro: {
+    title: "Electrocución",
+    text: "No toques a la persona si sigue en contacto con la fuente eléctrica. Corta la corriente y llama a emergencias. Revisa signos vitales y realiza RCP si es necesario.",
+    phone: "911"
+  },
+  paro: {
+    title: "Paro cardíaco",
+    text: "Llama inmediatamente a emergencias y comienza RCP. Usa un desfibrilador si está disponible.",
+    phone: "911"
+  }
+};
+
+function showAccidents(){
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('accidents').style.display = 'block';
+}
+
+function showConcept(key){
+  const concept = concepts[key];
+  document.getElementById('accidents').style.display = 'none';
+  document.getElementById('concept').style.display = 'block';
+  document.getElementById('concept-title').innerText = concept.title;
+  document.getElementById('concept-text').innerText = concept.text;
+  document.getElementById('call-btn').href = `tel:${concept.phone}`;
+  document.getElementById('sms-message').innerText = "";
+}
+
+function backToAccidents(){
+  document.getElementById('concept').style.display = 'none';
+  document.getElementById('accidents').style.display = 'block';
+}
+
+function backToHome(){
+  document.getElementById('home').style.display = 'flex';
+  document.getElementById('accidents').style.display = 'none';
+  document.getElementById('concept').style.display = 'none';
+}
+
+function sendWhatsApp() {
+  const numberInput = document.getElementById('whatsapp-number').value.trim();
+  const message = "Hola, necesito ayuda urgente. Estoy siguiendo instrucciones de Primeros Auxilios SOS.";
+
+  if (!numberInput) {
+    document.getElementById('sms-message').innerText = "Por favor ingresa un número válido.";
+    return;
+  }
+
+  const formattedNumber = numberInput.replace(/\D/g, '');
+  const whatsappURL = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, '_blank');
+  document.getElementById('sms-message').innerText = "Redirigiendo a WhatsApp...";
+}
+</script>
+
+</body>
+</html>
